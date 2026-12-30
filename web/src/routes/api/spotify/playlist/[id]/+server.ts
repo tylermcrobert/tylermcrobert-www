@@ -1,14 +1,11 @@
 import { json } from '@sveltejs/kit';
 
-import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 
 const CREDENTIALS_ENDPOINT =
 	'https://accounts.spotify.com/api/token?grant_type=client_credentials';
 const PLAYLISTS_ENDPOINT = 'https://api.spotify.com/v1/playlists';
 
-if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) {
-	throw new Error('Spotify API keys not found in environment variables.');
-}
 const corsHeaders = {
 	'Access-Control-Allow-Origin':
 		process.env.NODE_ENV === 'development'
@@ -24,6 +21,16 @@ export async function GET({ params: { id } }) {
 		return json(
 			{ error: 'Playlist ID is required' },
 			{ status: 400, headers: corsHeaders }
+		);
+	}
+
+	const { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } = env;
+
+	if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) {
+		console.error('Spotify API keys not found in environment variables.');
+		return json(
+			{ error: 'Spotify is not configured' },
+			{ status: 500, headers: corsHeaders }
 		);
 	}
 
