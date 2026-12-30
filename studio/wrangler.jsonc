@@ -1,0 +1,10 @@
+{
+  "name": "tylermcrobert-studio",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    // The Studio is a single-page app, so every route serves index.html
+    "not_found_handling": "single-page-application"
+  }
+}
